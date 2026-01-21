@@ -60,6 +60,7 @@ main {
   flex: 1;
   background-color: #181818;
   position: relative;
+  overflow: auto;
 }
 
 .element {
