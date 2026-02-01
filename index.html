@@ -11,9 +11,112 @@
 
 <body>
   <main>
-    <div class="layers-panel"></div>
+    <div class="layers-panel">
+      <h2>Layers</h2>
+      <div class="layers-list"></div>
+    </div>
     <div class="canvas"></div>
-    <div class="properties-panel"></div>
+    <div class="properties-panel">
+      <div class="elem-properties">
+        <div class="properties-group">
+          <h3 class="element-type"></h3>
+        </div>
+        <div class="properties-group">
+          <h4>Position</h4>
+          <div class="inputs">
+            <label>
+              X
+              <input type="number" class="input-x" />
+            </label>
+            <label>
+              Y
+              <input type="number" class="input-y" />
+            </label>
+          </div>
+        </div>
+        <div class="properties-group">
+          <h4>Dimensions</h4>
+          <div class="inputs">
+            <label>
+              W
+              <input type="number" class="input-w" />
+            </label>
+            <label>
+              H
+              <input type="number" class="input-h" />
+            </label>
+          </div>
+        </div>
+        <div class="properties-group">
+          <h4>Rotation</h4>
+          <div class="inputs">
+            <label>
+              <input type="number" class="input-rotation" />
+              °
+            </label>
+          </div>
+        </div>
+        <div class="properties-group">
+          <div class="fill-color-group">
+            <h4>Fill</h4>
+            <div class="input-group">
+              <div class="color-inputs">
+                <div class="color-swatch">
+                  <div class="preview"></div>
+                  <input type="color" class="color-picker">
+                </div>
+                <input type="text" class="hex-input" value="D9D9D9">
+              </div>
+              <div class="opacity-inputs">
+                <label>
+                  <input type="number" class="opacity-input" min="0" max="100" value="100">
+                  %
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-properties">
+          <div class="properties-group">
+            <h4>Typography</h4>
+            <div class="inputs">
+              <div>
+                <h5>Font Size</h5>
+                <label>
+                  <input type="number" class="fs-input" />
+                  px
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="properties-group">
+            <h4>Text</h4>
+            <div class="inputs">
+              <textarea class="text-content" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-properties">
+        <div class="properties-group">
+          <h3>Canvas</h3>
+          <div class="color-inputs">
+            <div class="color-swatch">
+              <div class="preview-canvas"></div>
+              <input type="color" class="color-picker">
+            </div>
+            <input type="text" class="hex-input" value="181818">
+          </div>
+        </div>
+      </div>
+      <div class="properties-group">
+        <h3>Export</h3>
+        <div class="export-btns">
+          <button class="export-json">JSON <i class="ri-braces-line"></i></button>
+          <button class="export-html">HTML <i class="ri-html5-line"></i></button>
+        </div>
+      </div>
+    </div>
     <div class="toolbar">
       <button class="add-btn add-rectangle"><i class="ri-rectangle-line"></i></button>
       <button class="add-btn add-text"><i class="ri-text"></i></button>

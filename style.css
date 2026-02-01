@@ -1,3 +1,14 @@
+:root {
+  --primary: whitesmoke;
+  --panel-bg: #2c2c2c;
+  --canvas-bg: #181818;
+  --element-border: #4a90e2;
+  --input-bg: #383838;
+  --input-text-color: rgba(255, 255, 255, 0.75);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.1);
+  --element-color: #d9d9d9;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,18 +19,30 @@ html,
 body {
   height: 100%;
   width: 100%;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
 }
 
 main {
   height: 100%;
   width: 100%;
   display: flex;
-  background-color: #111;
-  color: whitesmoke;
+  background-color: var(--canvas-bg);
+  color: var(--primary);
 }
 
 .toolbar {
-  background-color: #222;
+  background-color: var(--panel-bg);
   position: absolute;
   bottom: 0.75rem;
   left: 50%;
@@ -28,7 +51,7 @@ main {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: var(--panel-border);
   border-radius: 0.5rem;
   z-index: 10;
 }
@@ -36,7 +59,7 @@ main {
 .add-btn {
   background: none;
   border: none;
-  color: whitesmoke;
+  color: var(--primary);
   cursor: pointer;
   padding: 0.25rem 0.5rem;
   border-radius: 0.5rem;
@@ -50,28 +73,261 @@ main {
 
 .layers-panel,
 .properties-panel {
-  background-color: #222;
+  background-color: var(--panel-bg);
   width: 15rem;
   height: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: var(--panel-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.elem-properties {
+  display: none;
+}
+
+.canvas-properties h3 {
+  margin-bottom: 1rem;
+}
+
+.properties-group {
+  padding: 1rem;
+  border-bottom: var(--panel-border);
+}
+
+h3 {
+  font-size: 0.875rem;
+  text-transform: capitalize;
+}
+
+h4 {
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+h5 {
+  font-size: 0.675rem;
+  color: var(--input-text-color);
+  margin-bottom: 0.25rem;
+}
+
+.properties-group .inputs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.inputs label,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--input-text-color);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  border: none;
+}
+
+label:focus-within,
+.color-inputs:focus-within,
+textarea:focus-within {
+  outline: 1px solid var(--element-border);
+}
+
+.inputs input,
+.hex-input,
+.opacity-input {
+  width: 3.75rem;
+  background: none;
+  border: none;
+  color: var(--primary);
+  outline: none;
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.opacity-input {
+  width: 1.75rem;
+}
+
+.fs-input {
+  width: 2rem !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fill-color-group {
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.color-inputs,
+.opacity-inputs label {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--input-bg);
+  color: var(--input-text-color);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.color-swatch {
+  width: 1rem;
+  height: 1rem;
+  position: relative;
+}
+
+.color-swatch .preview {
+  width: 100%;
+  height: 100%;
+  background-color: #d9d9d9;
+  border-radius: 3px;
+}
+
+.preview-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--canvas-bg);
+}
+
+.color-swatch input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.typo {
+  display: none;
 }
 
 .canvas {
   flex: 1;
-  background-color: #181818;
+  background-color: var(--canvas-bg);
   position: relative;
   overflow: auto;
+  transition: all 0.2s ease;
 }
 
 .element {
-  position: absolute;
-  background-color: rgba(255, 255, 255, 0.8);
+  cursor: default;
 }
 
 .element:hover {
-  border: 3px solid #4a90e2;
+  border: 3px solid var(--element-border);
+}
+
+.element.text:hover {
+  border: none;
+  text-decoration: underline 2px var(--element-border);
 }
 
 .selected {
-  border: 2px solid #4a90e2;
+  border: 2px solid var(--element-border) !important;
+}
+
+.resize-handle {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 2px solid var(--element-border);
+  background-color: var(--primary);
+  position: absolute;
+}
+
+.tl {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
+}
+
+.tr {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
+}
+
+.bl {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
+}
+
+.br {
+  bottom: -5px;
+  right: -5px;
+  cursor: nwse-resize;
+}
+
+.layers-panel {
+  padding: 1rem;
+}
+
+.layers-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.layer-elem {
+  background: none;
+  color: var(--primary);
+  text-align: left;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.layer-elem:hover {
+  background-color: var(--input-bg);
+}
+
+.layer-elem i {
+  color: var(--input-text-color);
+}
+
+.layer-elem.active {
+  background-color: #3b5b7e;
+}
+
+.drag-over {
+  border-top: 2px solid var(--element-border);
+}
+
+.export-btns {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.export-btns button {
+  background-color: #4a90e2;
+  color: var(--primary);
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  cursor: pointer;
 }
